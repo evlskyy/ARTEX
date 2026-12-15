@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Security
+
+- **The panel and `artex-runner` refuse to start with a runner token that nothing expanded.** The README and the installation video script showed `ARTEX_RUNNER_TOKEN=$(openssl rand -hex 32)` as a line of `.env`. Compose runs no command it finds in that file, so those 23 characters became the token, the same on every installation that copied the line, and that token is all that authenticates the runner's execution API. Both now refuse to start with a token that holds `$(` or `${` (the panel whatever `ARTEX_SANDBOX` says), and they name the variable without printing its value. The documentation runs the command in a shell and pastes what it prints. An installation that copied the line does not start until `ARTEX_RUNNER_TOKEN` is replaced: paste the output of `openssl rand -hex 32`, or empty the value and run `./update.sh`, which generates one.
+
 ## [0.7.2] - 2026-12-14
 
 ### Security
